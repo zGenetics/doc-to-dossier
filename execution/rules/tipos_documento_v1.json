@@ -1,0 +1,559 @@
+{
+  "version": "tipos_documento_v1",
+  "lineas_titulo": 25,
+  "largo_titulo": 120,
+  "largo_mayusculas": 80,
+  "inicio_maximo": 12,
+  "lineas_cambio": 8,
+  "tipos": {
+    "ficha_ruc": {
+      "etiqueta": "Ficha RUC",
+      "categoria": "Identidad",
+      "encabezados": [
+        "REPORTE DE FICHA RUC",
+        "FICHA RUC\\s*:?\\s*\\d{11}",
+        "^CONSULTA RUC$",
+        "RESULTADO DE LA BUSQUEDA$",
+        "\\bF\\s*I\\s*C\\s*A?\\s*H\\s*A\\s*R(\\s*U\\s*C)?\\b"
+      ],
+      "frases": [
+        "^APELLIDOS Y NOMBRES\\W*/?\\W*RAZON SOCIAL"
+      ],
+      "nombre": [
+        "FICHA[ _]RUC",
+        "CONSULTA RUC"
+      ],
+      "fecha": "emision",
+      "separa_por": "ruc"
+    },
+    "dni": {
+      "etiqueta": "DNI",
+      "categoria": "Identidad",
+      "encabezados": [
+        "DOCUMENTO NACIONAL\\s*DE\\s*IDENTIDAD",
+        "REGISTRO NACIONAL DE IDENTIFICACION"
+      ],
+      "cuerpo": {
+        "requiere": [
+          "IDENTIDAD",
+          "IDENTIFICACION",
+          "<PER",
+          "\\bDNI\\b"
+        ],
+        "excluye": [
+          "CONSULTAS EN LINEA",
+          "A NOMBRE DE LA NACION",
+          "MINISTERIO DE EDUCACION",
+          "UNIVERSIDAD",
+          "COLEGIO DE INGENIEROS",
+          "SUNARP"
+        ]
+      },
+      "nombre": [
+        "\\bDNI\\b"
+      ],
+      "repite_abre": true,
+      "max_paginas": 2,
+      "fecha": "caducidad"
+    },
+    "consulta_reniec": {
+      "etiqueta": "Consulta RENIEC",
+      "categoria": "Identidad",
+      "encabezados": [
+        "SERVICIO DE CONSULTAS EN LINEA"
+      ]
+    },
+    "vigencia_poder": {
+      "etiqueta": "Vigencia de poder",
+      "categoria": "Legal",
+      "encabezados": [
+        "CERTIFICADO DE VIGENCIA",
+        "VIGENCIA DE PODER"
+      ],
+      "nombre": [
+        "VIGENCIA"
+      ],
+      "fecha": "emision"
+    },
+    "copia_literal": {
+      "etiqueta": "Copia literal",
+      "categoria": "Legal",
+      "encabezados": [
+        "CERTIFICADO LITERAL",
+        "COPIA LITERAL"
+      ],
+      "nombre": [
+        "COPIA LITERAL",
+        "PARTIDA"
+      ],
+      "fecha": "emision"
+    },
+    "testimonio": {
+      "etiqueta": "Testimonio o escritura",
+      "categoria": "Legal",
+      "encabezados": [
+        "^TESTIMONIO\\W*$",
+        "^ESCRITURA PUBLICA\\b"
+      ],
+      "nombre": [
+        "TESTIMONIO",
+        "ESCRITURA"
+      ],
+      "absorbe": true
+    },
+    "constancia_rnp": {
+      "etiqueta": "Constancia del RNP",
+      "categoria": "Legal",
+      "encabezados": [
+        "CONSTANCIA DEL RNP",
+        "CONSTANCIA DE INSCRIPCION .*PROVEEDORES",
+        "^REGISTRO NACIONAL DE PROVEEDORES\\W*$"
+      ],
+      "separa_por": "ruc"
+    },
+    "remype": {
+      "etiqueta": "Acreditación REMYPE",
+      "categoria": "Legal",
+      "encabezados": [
+        "REGISTRO NACIONAL DE LA MICRO Y PEQUE.A EMPRESA",
+        "^REMYPE\\W*$"
+      ],
+      "nombre": [
+        "REMYPE"
+      ],
+      "separa_por": "ruc"
+    },
+    "renta_anual": {
+      "etiqueta": "Renta anual",
+      "categoria": "Finanzas",
+      "encabezados": [
+        "FORMULARIO (VIRTUAL )?(N\\W*\\s*)?0?7\\d\\d\\b",
+        "RENTA ANUAL",
+        "PDT\\s*7\\d\\d\\b",
+        "DECLARACION JURADA ANUAL"
+      ],
+      "nombre": [
+        "RENTA ANUAL",
+        "\\bPDT\\b(?!\\s*6\\d\\d).*\\b20\\d\\d\\b",
+        "\\bRENTA\\b(?! MENSUAL)"
+      ],
+      "fecha": "ejercicio",
+      "separa_por": "fecha",
+      "incluye": [
+        "eeff"
+      ],
+      "incluye_salvo": {
+        "eeff": [
+          "NOTAS A LOS ESTADOS FINANCIEROS",
+          "CONTADOR\\w*\\s+PUBLIC",
+          "MATRICULA\\s*N",
+          "\\bAL\\s+\\d{1,2}\\s+DE\\s+[A-Z]+\\s+DEL?\\s+\\d{4}"
+        ]
+      }
+    },
+    "pdt_mensual": {
+      "etiqueta": "PDT mensual",
+      "categoria": "Finanzas",
+      "encabezados": [
+        "PDT\\s*621",
+        "FORMULARIO (VIRTUAL )?(N\\W*\\s*)?0?621",
+        "IGV\\W*RENTA MENSUAL"
+      ],
+      "nombre": [
+        "PDT\\s*621"
+      ]
+    },
+    "constancia_sunat": {
+      "etiqueta": "Constancia SUNAT",
+      "categoria": "Finanzas",
+      "encabezados": [
+        "CONSTANCIA FORMULARIO\\W*\\d{3,4}\\b",
+        "NUMERO DE FORMULARIO\\W*0?(7\\d\\d|1662)\\b"
+      ],
+      "fecha": "ejercicio",
+      "separa_por": "fecha"
+    },
+    "reporte_tributario": {
+      "etiqueta": "Reporte tributario",
+      "categoria": "Finanzas",
+      "encabezados": [
+        "REPORTE TRIBUTARIO"
+      ],
+      "fecha": "emision"
+    },
+    "eeff": {
+      "etiqueta": "Estados financieros",
+      "categoria": "Finanzas",
+      "encabezados": [
+        "ESTADOS? DE SITUACION FINANCIERA",
+        "BALANCE GENERAL",
+        "BALANCE DE SITUACION",
+        "ESTADOS? DE (GANANCIAS Y PERDIDAS|RESULTADOS)",
+        "ESTADOS FINANCIEROS",
+        "ESTADO DE CAMBIOS EN EL PATRIMONIO",
+        "ESTADO DE FLUJOS? DE EFECTIVO",
+        "NOTAS A LOS ESTADOS FINANCIEROS"
+      ],
+      "nombre": [
+        "EE\\.?\\s*FF",
+        "ESTADOS? FINANCIER",
+        "BALANCE",
+        "SITUACIONAL",
+        "CORTE"
+      ],
+      "fecha": "corte"
+    },
+    "contrato": {
+      "etiqueta": "Contrato",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "CONTRATO\\b(?!\\s*(DE CONSORCI|:|Y\\b|,|DE (COLABORACION|SOCIEDAD|TRABAJO|CREDITO)))",
+        "CONTRATACION DE (SERVICIOS|BIENES|OBRAS?|CONSULTORIA)\\b.*\\bN\\W"
+      ],
+      "frases": [
+        "^\\W*(CLAUSULA )?PRIMERA\\W+ANTECEDENTES\\b"
+      ],
+      "cuerpo": {
+        "excluye": [
+          "^\\W*CONTRATO DE CONSORCIO"
+        ]
+      },
+      "nombre": [
+        "^CONTRATO(?! DE CONSORCIO)"
+      ]
+    },
+    "adenda": {
+      "etiqueta": "Adenda",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "ADENDA\\b",
+        "ADDENDUM"
+      ]
+    },
+    "orden_compra_servicio": {
+      "etiqueta": "Orden de compra o servicio",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "ORDEN DE (COMPRA|SERVICIO)",
+        "PEDIDO DE COMPRA( ?/ ?PURCHASE ORDER)?",
+        "PURCHASE ORDER"
+      ],
+      "frases": [
+        "\\bORDEN DE (COMPRA|SERVICIO)\\s*N\\W"
+      ],
+      "repite_abre": true
+    },
+    "acta_recepcion": {
+      "etiqueta": "Acta de recepción",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "ACTA DE RECEPCION"
+      ]
+    },
+    "conformidad": {
+      "etiqueta": "Conformidad",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "(CONSTANCIA|CERTIFICADO|ACTA|INFORME) DE CONFORMIDAD",
+        "CONFORMIDAD DEL? (SERVICIO|OBRA|LA PRESTACION|PRESTACION)",
+        "CONSTANCIA DE (PRESTACION|CUMPLIMIENTO)"
+      ],
+      "frases": [
+        "SE DEJA EXPRESA CONSTANCIA DE LA CULMIN",
+        "OTORGA LA CONFORMIDAD (DEL|DE LA|AL)"
+      ],
+      "max_paginas": 2
+    },
+    "liquidacion": {
+      "etiqueta": "Liquidación",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "LIQUIDACION (FINAL|DE (LA )?OBRA|DEL CONTRATO|TECNICO)"
+      ]
+    },
+    "resolucion": {
+      "etiqueta": "Resolución",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "RESOLUCION (DE |N\\W)?(GERENCIA|ALCALDIA|GERENCIAL|DIRECTORAL|EJECUTIVA|JEFATURAL|SUB ?GERENCI|ADMINISTRATIVA|DE GERENCIA)",
+        "^N\\W?\\s*\\d[\\d ]*-\\s*2\\s*0\\s*\\d\\s*\\d\\s*-\\s*[A-Z]"
+      ],
+      "frases": [
+        "^\\W*RESOLUCION (DE )?(GERENCIA|ALCALDIA|GERENCIAL|DIRECTORAL|EJECUTIVA|JEFATURAL|SUB ?GERENCI|ADMINISTRATIVA)"
+      ],
+      "cuerpo": {
+        "requiere": [
+          "CONSIDERANDO",
+          "SE RESUELVE",
+          "^VISTOS?\\b"
+        ],
+        "refina": {
+          "liquidacion": [
+            "APROBA\\w*,? (DE )?(LA )?LIQUIDACION",
+            "APRUEBA(SE)? LA LIQUIDACION",
+            "LIQUIDACION (FINAL|DE (LA )?OBRA|DEL? CONTRATO)"
+          ]
+        }
+      }
+    },
+    "contrato_consorcio": {
+      "etiqueta": "Contrato de consorcio",
+      "categoria": "Legal",
+      "encabezados": [
+        "CONTRATO DE CONSORCIO"
+      ],
+      "nombre": [
+        "CONTRATO DE CONSORCIO"
+      ],
+      "max_paginas": 5
+    },
+    "promesa_consorcio": {
+      "etiqueta": "Promesa de consorcio",
+      "categoria": "Legal",
+      "encabezados": [
+        "PROMESA (FORMAL )?DE CONSORCIO"
+      ],
+      "frases": [
+        "^\\W*PROMESA (FORMAL )?DE CONSOR"
+      ],
+      "nombre": [
+        "PROMESA (FORMAL )?DE CONSORCIO"
+      ],
+      "max_paginas": 3
+    },
+    "factura": {
+      "etiqueta": "Factura",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "FACTURA ELECTRONICA",
+        "^FACTURA$"
+      ],
+      "frases": [
+        "FACTURA ELECTRONICA\\W*$",
+        "SENOR\\s*\\(\\s*ES\\s*\\)"
+      ],
+      "cuerpo": {
+        "requiere": [
+          "FECHA DE EMISION"
+        ]
+      },
+      "repite_abre": true,
+      "max_paginas": 2
+    },
+    "estado_cuenta": {
+      "etiqueta": "Estado de cuenta",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "ESTADO DE CUENTA",
+        "MOVIMIENTO Y SALDO A LA FECHA"
+      ],
+      "cada_pagina": true
+    },
+    "constancia_deposito": {
+      "etiqueta": "Constancia de depósito (detracción)",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "CONSTANCIA DE DEPOSITO"
+      ],
+      "repite_abre": true,
+      "max_paginas": 1
+    },
+    "relacion_obras": {
+      "etiqueta": "Relación de obras",
+      "categoria": "Experiencia",
+      "encabezados": [
+        "RELACION DE (LAS? )?(OBRAS|EXPERIENCIAS?|SUPERVISIONES|SERVICIOS)",
+        "BACKLOG",
+        "EXPERIENCIA DEL POSTOR"
+      ],
+      "frases": [
+        "^\\W*RELACION DE (LAS? )?(OBRAS|EXPERIENCIAS?|SUPERVISIONES|SERVICIOS)\\b"
+      ],
+      "nombre": [
+        "BACKLOG",
+        "RELACION DE"
+      ]
+    },
+    "buena_pro": {
+      "etiqueta": "Buena pro",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "(REPORTE DE )?OTORGAMIENTO DE (LA )?BUENA PRO",
+        "ACTA DE .*BUENA PRO",
+        "ACTA\\s*(N\\W*\\s*\\d+)?\\W*(DE |DEL )?(ADMISION|CALIFICACION|EVALUACION|OTORGAMIENTO)",
+        "ACTA\\s*N\\W*\\s*\\d+.*(ADMISION|CALIFICACION)",
+        "^ACTA\\s*N\\W*\\s*\\d+\\W+\\d{4}\\s*[-/]\\s*(PSNC|PNC|LP|CP|AS|SIE|CE|SCI)\\b"
+      ],
+      "frases": [
+        "ADMISION,? CALIFICACION Y EVALUACION DE (LAS? )?(OFERTAS?|PROPUESTAS?)",
+        "DESCARGA DIGITAL DE LAS OFERTAS"
+      ],
+      "nombre": [
+        "BUENA PRO"
+      ],
+      "incluye": [
+        "relacion_obras",
+        "otro"
+      ],
+      "incluye_salvo": {
+        "relacion_obras": [
+          "RELACION DE (LAS? )?(OBRAS|EXPERIENCIAS?|SUPERVISIONES|SERVICIOS)",
+          "BACKLOG"
+        ]
+      }
+    },
+    "presentacion_ofertas": {
+      "etiqueta": "Presentación de ofertas",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "^PRESENTACION DE (OFERTAS|PROPUESTAS)$"
+      ],
+      "nombre": [
+        "PRESENTACION DE (PROPUESTA|OFERTA)"
+      ]
+    },
+    "precio_oferta": {
+      "etiqueta": "Precio de la oferta",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "^PRECIO DE LA OFERTA\\W*$",
+        "^OFERTA ECONOMICA\\W*$"
+      ],
+      "cuerpo": {
+        "requiere": [
+          "\\bSENORES\\b",
+          "\\bPRESENTE\\b"
+        ]
+      },
+      "nombre": [
+        "PRECIO DE LA OFERTA"
+      ]
+    },
+    "bases": {
+      "etiqueta": "Bases",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "BASES (ESTANDAR|INTEGRADAS|ADMINISTRATIVAS)"
+      ],
+      "nombre": [
+        "\\bBASES\\b"
+      ],
+      "absorbe": true
+    },
+    "expediente_tecnico": {
+      "etiqueta": "Expediente técnico",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "^EXPEDIENTE TECNICO$"
+      ]
+    },
+    "tdr_memoria": {
+      "etiqueta": "Memoria descriptiva o TDR",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "MEMORIA DESCRIPTIVA",
+        "TERMINOS DE REFERENCIA"
+      ],
+      "nombre": [
+        "MEMORIA",
+        "\\bTDR\\b",
+        "TERMINOS DE REFERENCIA"
+      ]
+    },
+    "presupuesto": {
+      "etiqueta": "Presupuesto",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "^PRESUPUESTO\\W*$",
+        "^PRESUPUESTO (BASE|DE OBRA|GENERAL|ANALITICO|REFERENCIAL)",
+        "LISTADO TOTAL DE INSUMOS"
+      ],
+      "nombre": [
+        "PRESUPUESTO"
+      ]
+    },
+    "carta_nombramiento": {
+      "etiqueta": "Carta de nombramiento",
+      "categoria": "Formatos",
+      "encabezados": [
+        "CARTA DE NOMBRAMIENTO"
+      ],
+      "nombre": [
+        "NOMBRAMIENTO"
+      ]
+    },
+    "conocimiento_cliente": {
+      "etiqueta": "Conocimiento del cliente",
+      "categoria": "Formatos",
+      "encabezados": [
+        "((FORMATO|FORMULARIO|FICHA) (DE )?)?CONOCIMIENTO DEL CLIENTE",
+        "((FORMATO|FORMULARIO) (DE )?)?DEBIDA DILIGENCIA"
+      ],
+      "nombre": [
+        "CONOCIMIENTO DEL CLIENTE",
+        "DEBIDA DILIGENCIA"
+      ]
+    },
+    "dj_patrimonial": {
+      "etiqueta": "DJ patrimonial",
+      "categoria": "Formatos",
+      "encabezados": [
+        "DECLARACION (JURADA )?PATRIMONIAL"
+      ],
+      "nombre": [
+        "PATRIMONIAL"
+      ]
+    },
+    "solicitud": {
+      "etiqueta": "Solicitud",
+      "categoria": "Formatos",
+      "encabezados": [
+        "SOLICITUD DE (EMISION DE )?(CARTA )?(FIANZA|GARANTIA)"
+      ]
+    },
+    "especificaciones_tecnicas": {
+      "etiqueta": "Especificaciones técnicas",
+      "categoria": "Proyecto",
+      "encabezados": [
+        "^ESPECIFICACIONES TECNICAS\\b"
+      ],
+      "nombre": [
+        "ESPECIFICACIONES TECNICAS"
+      ]
+    },
+    "indice": {
+      "etiqueta": "Índice",
+      "categoria": null,
+      "generico": true,
+      "no_cede": true,
+      "encabezados": [
+        "^INDICE( DE (LA OFERTA|CONTENIDO|DOCUMENTOS))?\\W*$"
+      ]
+    },
+    "otro": {
+      "etiqueta": "Otro documento",
+      "categoria": null,
+      "generico": true,
+      "encabezados": [
+        "^ANEXO N\\W{0,3}\\s*\\d",
+        "^DECLARACION JURADA\\b",
+        "^CARTA\\W*$",
+        "^CARTA (N\\W|DE PRESENTACION)",
+        "^GARANTIA (COMERCIAL|DEL POSTOR)\\W*$",
+        "^FLUJO DE CAJA\\b",
+        "^PROPUESTA ECONOMICA\\b",
+        "^ESTRUCTURA DE COSTOS\\b",
+        "^CERTIFICADO DE (HABILIDAD|TRABAJO)\\b",
+        "^IMAGEN REFERENCIAL\\b",
+        "^\\W*E?RTIFICADO\\W*$",
+        "^OTORGADO\\W*\\(?A\\)?\\W",
+        "^CONTENIDO DEL CURSO\\b",
+        "^TEMARIO\\W*$",
+        "A NOMBRE DE LA NACION",
+        "^CONFIERE A\\b",
+        "^CONSULTA DE EXPEDIENTE ADMINISTRATIVO\\b",
+        "^DETALLE DE LOS DATOS DEL COLEGIADO\\b"
+      ]
+    }
+  }
+}

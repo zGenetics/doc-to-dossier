@@ -1,0 +1,614 @@
+{
+  "version": 2,
+  "namespaces": {
+    "tomador": {
+      "tipo": "registro",
+      "campos": [
+        "ruc",
+        "razon_social",
+        "nombre_natural",
+        "nombre_comercial",
+        "tipo_contribuyente",
+        "dni",
+        "tipo_documento",
+        "fecha_nacimiento",
+        "nacionalidad",
+        "pais_residencia",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "profesion",
+        "domicilio_legal",
+        "departamento",
+        "provincia",
+        "distrito",
+        "ingresos_mensuales",
+        "fecha_constitucion",
+        "fecha_inscripcion_sunat",
+        "estado_civil",
+        "regimen_bienes",
+        "capacidad_contratacion",
+        "actividad_economica",
+        "sujeto_obligado",
+        "apellidos",
+        "nombres",
+        "sexo",
+        "nacimiento_dia",
+        "nacimiento_mes",
+        "nacimiento_anio",
+        "pct_participacion",
+        "tipo_representacion",
+        "proposito_relacion",
+        "tamano_empresa",
+        "correo_facturacion",
+        "ruc_facturacion",
+        "razon_social_facturacion",
+        "agente_retencion",
+        "origen_fondos",
+        "pais_origen_fondos",
+        "antecedentes_laft",
+        "vinculo_aseguradora",
+        "operador_tributario",
+        "partida_registral",
+        "oficina_registral"
+      ],
+      "calculados": [
+        "nacimiento_dia",
+        "nacimiento_mes",
+        "nacimiento_anio"
+      ],
+      "origen": {
+        "nacimiento_dia": "fecha_nacimiento",
+        "nacimiento_mes": "fecha_nacimiento",
+        "nacimiento_anio": "fecha_nacimiento"
+      },
+      "tipos": {
+        "fecha_nacimiento": "fecha",
+        "fecha_constitucion": "fecha",
+        "fecha_inscripcion_sunat": "fecha",
+        "ingresos_mensuales": "monto"
+      }
+    },
+    "representante": {
+      "tipo": "registro",
+      "campos": [
+        "nombre",
+        "dni",
+        "tipo_documento",
+        "fecha_nacimiento",
+        "nacionalidad",
+        "domicilio",
+        "distrito",
+        "provincia",
+        "departamento",
+        "profesion",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "cargo",
+        "estado_civil",
+        "regimen_bienes",
+        "apellidos",
+        "nombres",
+        "sexo",
+        "nacimiento_dia",
+        "nacimiento_mes",
+        "nacimiento_anio",
+        "pais_residencia",
+        "pep",
+        "familiar_pep"
+      ],
+      "calculados": [
+        "nacimiento_dia",
+        "nacimiento_mes",
+        "nacimiento_anio"
+      ],
+      "origen": {
+        "nacimiento_dia": "fecha_nacimiento",
+        "nacimiento_mes": "fecha_nacimiento",
+        "nacimiento_anio": "fecha_nacimiento"
+      },
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "beneficiario": {
+      "tipo": "registro",
+      "campos": [
+        "nombre_entidad",
+        "ruc_entidad",
+        "direccion",
+        "telefono",
+        "contacto",
+        "contacto_correo"
+      ]
+    },
+    "obra": {
+      "tipo": "registro",
+      "campos": [
+        "nomenclatura_proceso",
+        "denominacion",
+        "descripcion_obligacion",
+        "objeto",
+        "ubicacion",
+        "monto_referencial",
+        "monto_contrato",
+        "plazo_dias",
+        "modalidad_contratacion",
+        "fuente_financiamiento",
+        "tipo_contrato",
+        "item_buena_pro",
+        "mecanismo",
+        "fecha_consentimiento_buena_pro"
+      ],
+      "solo_decision": [
+        "item_buena_pro"
+      ],
+      "tipos": {
+        "monto_referencial": "monto",
+        "monto_contrato": "monto",
+        "plazo_dias": "dias",
+        "fecha_consentimiento_buena_pro": "fecha"
+      }
+    },
+    "experiencia_ejecutadas": {
+      "tipo": "lista",
+      "campos": [
+        "entidad",
+        "licitacion_objeto",
+        "fecha_inicio",
+        "fecha_fin",
+        "ubicacion",
+        "monto_contrato",
+        "plazo_dias",
+        "avance_pct",
+        "relevancia",
+        "motivo_relevancia",
+        "numero_contrato",
+        "estado_ejecucion",
+        "tipo_fecha_fin",
+        "soporte_contrato",
+        "soporte_culminacion",
+        "domicilio_contratante",
+        "consorcio",
+        "pct_participacion",
+        "otros_consorciados",
+        "rol_consorcio",
+        "soporte_consorcio",
+        "titulo_corto",
+        "consorcio_participacion",
+        "ampliacion_dias",
+        "fecha_recepcion",
+        "liquidacion_final",
+        "en_arbitraje"
+      ],
+      "calculados": [
+        "consorcio_participacion"
+      ],
+      "opcionales": [
+        "ampliacion_dias",
+        "fecha_recepcion",
+        "liquidacion_final",
+        "en_arbitraje"
+      ],
+      "tipos": {
+        "fecha_inicio": "fecha",
+        "fecha_fin": "fecha",
+        "monto_contrato": "monto",
+        "plazo_dias": "dias",
+        "ampliacion_dias": "dias",
+        "fecha_recepcion": "fecha"
+      }
+    },
+    "obras_en_ejecucion": {
+      "tipo": "lista",
+      "campos": [
+        "entidad",
+        "licitacion_objeto",
+        "fecha_inicio",
+        "fecha_fin",
+        "tipo_fecha_fin",
+        "ubicacion",
+        "monto_contrato",
+        "plazo_dias",
+        "avance_pct",
+        "numero_contrato",
+        "estado_ejecucion",
+        "soporte_contrato",
+        "domicilio_contratante",
+        "consorcio",
+        "pct_participacion",
+        "otros_consorciados",
+        "titulo_corto",
+        "consorcio_participacion",
+        "ampliacion_dias",
+        "avance_programado_pct",
+        "en_arbitraje"
+      ],
+      "calculados": [
+        "consorcio_participacion"
+      ],
+      "opcionales": [
+        "ampliacion_dias",
+        "avance_programado_pct",
+        "en_arbitraje"
+      ],
+      "tipos": {
+        "fecha_inicio": "fecha",
+        "fecha_fin": "fecha",
+        "monto_contrato": "monto",
+        "plazo_dias": "dias",
+        "ampliacion_dias": "dias"
+      }
+    },
+    "fianzas_vigentes": {
+      "tipo": "lista",
+      "campos": [
+        "licitacion_objeto",
+        "avance_pct",
+        "entidad_afianzadora",
+        "monto_fianza_original_fc",
+        "monto_fianza_original_ad",
+        "monto_fianza_original_am",
+        "monto_fianza_vigente_fc",
+        "monto_fianza_vigente_ad",
+        "monto_fianza_vigente_am"
+      ],
+      "tipos": {
+        "monto_fianza_original_fc": "monto",
+        "monto_fianza_original_ad": "monto",
+        "monto_fianza_original_am": "monto",
+        "monto_fianza_vigente_fc": "monto",
+        "monto_fianza_vigente_ad": "monto",
+        "monto_fianza_vigente_am": "monto"
+      }
+    },
+    "patrimonio": {
+      "tipo": "registro",
+      "campos": [
+        "fecha_corte",
+        "total_activo",
+        "total_pasivo",
+        "total_patrimonio",
+        "ventas_anuales",
+        "capital_social"
+      ],
+      "tipos": {
+        "fecha_corte": "fecha",
+        "total_activo": "monto",
+        "total_pasivo": "monto",
+        "total_patrimonio": "monto",
+        "ventas_anuales": "monto",
+        "capital_social": "monto"
+      }
+    },
+    "accionistas": {
+      "tipo": "lista",
+      "campos": [
+        "nombre",
+        "documento",
+        "tipo_documento",
+        "nacionalidad",
+        "pct_participacion",
+        "fecha_nacimiento",
+        "profesion",
+        "cargo",
+        "domicilio",
+        "pais_residencia",
+        "pais_residencia_fiscal",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "pep",
+        "estado_civil"
+      ],
+      "calculados": [
+        "estado_civil"
+      ],
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "accionistas_relevantes": {
+      "tipo": "lista",
+      "deriva_de": "accionistas",
+      "campos": [
+        "nombre",
+        "documento",
+        "tipo_documento",
+        "nacionalidad",
+        "pct_participacion",
+        "fecha_nacimiento",
+        "profesion",
+        "cargo",
+        "domicilio",
+        "pais_residencia",
+        "pais_residencia_fiscal",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "pep",
+        "estado_civil"
+      ],
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "accionistas_diez_o_mas": {
+      "tipo": "lista",
+      "deriva_de": "accionistas",
+      "campos": [
+        "nombre",
+        "documento",
+        "tipo_documento",
+        "nacionalidad",
+        "pct_participacion",
+        "fecha_nacimiento",
+        "profesion",
+        "cargo",
+        "domicilio",
+        "pais_residencia",
+        "pais_residencia_fiscal",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "pep",
+        "estado_civil"
+      ],
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "representantes_legales": {
+      "tipo": "lista",
+      "campos": [
+        "nombre",
+        "documento",
+        "tipo_documento",
+        "cargo",
+        "fecha_nacimiento",
+        "nacionalidad",
+        "profesion",
+        "domicilio",
+        "ubigeo",
+        "distrito",
+        "provincia",
+        "departamento",
+        "pais_residencia",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "pep",
+        "estado_civil"
+      ],
+      "calculados": [
+        "estado_civil"
+      ],
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "representantes_adicionales": {
+      "tipo": "lista",
+      "deriva_de": "representantes_legales",
+      "campos": [
+        "nombre",
+        "documento",
+        "tipo_documento",
+        "cargo",
+        "fecha_nacimiento",
+        "nacionalidad",
+        "profesion",
+        "domicilio",
+        "ubigeo",
+        "distrito",
+        "provincia",
+        "departamento",
+        "pais_residencia",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "pep",
+        "estado_civil"
+      ],
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "gerentes_administracion": {
+      "tipo": "lista",
+      "deriva_de": "representantes_legales",
+      "campos": [
+        "nombre",
+        "documento",
+        "tipo_documento",
+        "cargo",
+        "fecha_nacimiento",
+        "nacionalidad",
+        "profesion",
+        "domicilio",
+        "ubigeo",
+        "distrito",
+        "provincia",
+        "departamento",
+        "pais_residencia",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "pep",
+        "estado_civil"
+      ],
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "gerentes_generales": {
+      "tipo": "lista",
+      "deriva_de": "representantes_legales",
+      "campos": [
+        "nombre",
+        "documento",
+        "tipo_documento",
+        "cargo",
+        "fecha_nacimiento",
+        "nacionalidad",
+        "profesion",
+        "domicilio",
+        "ubigeo",
+        "distrito",
+        "provincia",
+        "departamento",
+        "pais_residencia",
+        "telefono",
+        "telefono_fijo",
+        "celular",
+        "correo",
+        "pep",
+        "estado_civil"
+      ],
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "administradores": {
+      "tipo": "lista",
+      "campos": [
+        "nombre",
+        "documento",
+        "nacionalidad",
+        "domicilio",
+        "cargo"
+      ]
+    },
+    "beneficiarios_finales": {
+      "tipo": "lista",
+      "campos": [
+        "nombre",
+        "documento",
+        "nacionalidad",
+        "pct_participacion"
+      ]
+    },
+    "consorcio": {
+      "tipo": "registro",
+      "campos": [
+        "nombre",
+        "ruc"
+      ]
+    },
+    "participantes_consorcio": {
+      "tipo": "lista",
+      "calculada_de": "participants",
+      "campos": [
+        "nombre",
+        "documento",
+        "pct_participacion",
+        "representante_legal",
+        "operador_tributario",
+        "ventas_anuales",
+        "capital_social",
+        "total_patrimonio"
+      ],
+      "tipos": {
+        "ventas_anuales": "monto",
+        "capital_social": "monto",
+        "total_patrimonio": "monto"
+      }
+    },
+    "conyuge": {
+      "tipo": "registro",
+      "campos": [
+        "nombre",
+        "dni",
+        "fecha_nacimiento",
+        "nacionalidad",
+        "estado_civil",
+        "regimen_bienes",
+        "profesion",
+        "telefono",
+        "celular",
+        "correo",
+        "domicilio",
+        "apellidos",
+        "nombres",
+        "sexo",
+        "nacimiento_dia",
+        "nacimiento_mes",
+        "nacimiento_anio"
+      ],
+      "calculados": [
+        "nacimiento_dia",
+        "nacimiento_mes",
+        "nacimiento_anio"
+      ],
+      "origen": {
+        "nacimiento_dia": "fecha_nacimiento",
+        "nacimiento_mes": "fecha_nacimiento",
+        "nacimiento_anio": "fecha_nacimiento"
+      },
+      "tipos": {
+        "fecha_nacimiento": "fecha"
+      }
+    },
+    "laboral": {
+      "tipo": "registro",
+      "campos": [
+        "tipo",
+        "empleador_nombre",
+        "empleador_ruc",
+        "fecha_ingreso",
+        "cargo",
+        "ingreso_neto",
+        "direccion_empleador"
+      ],
+      "tipos": {
+        "fecha_ingreso": "fecha",
+        "ingreso_neto": "monto"
+      }
+    },
+    "entrega": {
+      "tipo": "calculado",
+      "campos": [
+        "fecha",
+        "fecha_larga",
+        "dia",
+        "mes",
+        "anio",
+        "anio_corto"
+      ],
+      "tipos": {
+        "fecha": "fecha"
+      }
+    },
+    "cobertura": {
+      "tipo": "calculado",
+      "campos": [
+        "tipo_fianza",
+        "renovacion",
+        "descripcion_obligacion",
+        "moneda",
+        "porcentaje",
+        "suma_asegurada",
+        "suma_asegurada_letras",
+        "plazo_dias",
+        "vigencia_desde",
+        "vigencia_hasta",
+        "vigencia"
+      ],
+      "tipos": {
+        "suma_asegurada": "monto",
+        "plazo_dias": "dias",
+        "vigencia_desde": "fecha",
+        "vigencia_hasta": "fecha"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Solo se versionan fuentes, reglas y documentación revisadas.
+*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/GEMINI.md
+!/requirements.txt
+!/execution/
+!/execution/*.py
+!/execution/tests/
+!/execution/tests/*.py
+!/execution/rules/
+!/execution/rules/*_v1.json
+!/execution/schemas/
+!/execution/schemas/campos.json
+!/examples/
+!/examples/crear_demo.py
+!/docs/
+!/docs/*.md
+!/directives/
+!/directives/*.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/tests.yml

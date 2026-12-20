@@ -1,0 +1,174 @@
+{
+  "version": "solicitud_fianza_v1",
+  "formato": {
+    "tomador.operador_tributario": {
+      "regex": "^(si|sí|no|SI|SÍ|NO|Si|Sí|No)$",
+      "mensaje": "Operador tributario requiere sí/no según el contrato o promesa de consorcio."
+    },
+    "representante.pep": {
+      "regex": "^(si|sí|no|SI|SÍ|NO|Si|Sí|No)$",
+      "mensaje": "PEP requiere una respuesta explícita sí/no."
+    },
+    "representante.familiar_pep": {
+      "regex": "^(?i:si|sí|no)$",
+      "mensaje": "Familiar PEP requiere una respuesta explícita sí/no."
+    },
+    "tomador.agente_retencion": {
+      "regex": "^(?i:si|sí|no)$",
+      "mensaje": "Agente de retención requiere una respuesta explícita sí/no."
+    },
+    "tomador.sujeto_obligado": {
+      "regex": "^(?i:si|sí|no)$",
+      "mensaje": "Sujeto obligado requiere una respuesta explícita sí/no."
+    },
+    "cobertura.renovacion": {
+      "regex": "^(?i:si|sí|no)$",
+      "mensaje": "Renovación requiere una respuesta explícita sí/no."
+    },
+    "cobertura.suma_asegurada": {
+      "numero_positivo": true,
+      "mensaje": "La suma asegurada debe ser un monto positivo."
+    },
+    "tomador.antecedentes_laft": {
+      "regex": "^(si|sí|no|SI|SÍ|NO|Si|Sí|No)$",
+      "mensaje": "Antecedentes LA/FT requiere una respuesta explícita sí/no."
+    },
+    "tomador.vinculo_aseguradora": {
+      "regex": "^(contratante|asegurado|beneficiario)$",
+      "mensaje": "Elige contratante, asegurado o beneficiario."
+    },
+    "obra.tipo_contrato": {
+      "regex": "^(publica|privada)$",
+      "mensaje": "obra.tipo_contrato solo admite publica o privada (sin acento, en minusculas)."
+    },
+    "obra.mecanismo": {
+      "regex": "^(contrataciones_estado|obras_por_impuestos)$",
+      "mensaje": "obra.mecanismo solo admite contrataciones_estado u obras_por_impuestos (sin acento, en minusculas)."
+    },
+    "cobertura.tipo_fianza": {
+      "regex": "^(seriedad_oferta|fiel_cumplimiento|adelanto_directo|adelanto_materiales|otros)$",
+      "mensaje": "cobertura.tipo_fianza solo admite seriedad_oferta, fiel_cumplimiento, adelanto_directo, adelanto_materiales u otros."
+    },
+    "tomador.ruc": {
+      "regex": "^(?:10|15|16|17|20)\\d{9}$",
+      "mensaje": "El RUC debe tener 11 digitos y empezar por 10, 15, 16, 17 o 20."
+    },
+    "tomador.dni": {
+      "regex": "^\\d{8}$",
+      "mensaje": "El DNI debe tener exactamente 8 digitos."
+    },
+    "representante.dni": {
+      "regex": "^\\d{8}$",
+      "mensaje": "El DNI del representante debe tener exactamente 8 digitos."
+    },
+    "beneficiario.ruc": {
+      "regex": "^(?:10|15|16|17|20)\\d{9}$",
+      "mensaje": "El RUC de la entidad debe tener 11 digitos."
+    },
+    "obra.monto_referencial": {
+      "numero_positivo": true,
+      "mensaje": "El monto referencial debe ser un numero positivo."
+    },
+    "obra.monto_contrato": {
+      "numero_positivo": true,
+      "mensaje": "El monto del contrato debe ser un numero positivo."
+    },
+    "obra.plazo_dias": {
+      "mensaje": "El plazo debe ser un numero de dias calendario (dias habiles, meses o anios no se convierten)."
+    },
+    "tomador.ingresos_mensuales": {
+      "numero_positivo": true,
+      "mensaje": "Los ingresos mensuales deben ser un numero positivo."
+    }
+  },
+  "bloqueantes": {
+    "persona_juridica": [
+      "tomador.ruc",
+      "tomador.razon_social",
+      "tomador.domicilio_legal",
+      "representante.nombre",
+      "representante.dni",
+      "obra.denominacion"
+    ],
+    "persona_natural": [
+      "tomador.ruc",
+      "tomador.nombre_natural",
+      "tomador.dni",
+      "tomador.domicilio_legal",
+      "obra.denominacion"
+    ]
+  },
+  "confirmacion_humana": {
+    "campos": []
+  },
+  "promedios": {
+    "campos": [
+      "tomador.ingresos_mensuales"
+    ],
+    "source_regex": "promedio de (\\d+)\\b",
+    "min_periodos": 2,
+    "mensaje": "Debe salir de una media de al menos 2 periodos y decirlo en su evidencia."
+  },
+  "cobertura": {},
+  "obra_defaults": {},
+  "no_aplica": {
+    "alternativos": [
+      [
+        "tomador.ruc",
+        "tomador.dni"
+      ]
+    ],
+    "por_tipo_tomador": {
+      "persona_juridica": [
+        "tomador.dni",
+        "tomador.tipo_documento",
+        "tomador.nombre_natural",
+        "tomador.estado_civil",
+        "tomador.fecha_nacimiento",
+        "tomador.regimen_bienes",
+        "tomador.profesion"
+      ]
+    },
+    "condicionales": [
+      {
+        "si": "representante.estado_civil|tomador.estado_civil",
+        "vale": [
+          "SOLTERO",
+          "SOLTERA",
+          "DIVORCIADO",
+          "DIVORCIADA",
+          "VIUDO",
+          "VIUDA"
+        ],
+        "no_aplican": [
+          "conyuge.*",
+          "representante.regimen_bienes",
+          "tomador.regimen_bienes"
+        ]
+      },
+      {
+        "si": "obra.tipo_contrato",
+        "vale": [
+          "privada"
+        ],
+        "no_aplican": [
+          "obra.nomenclatura_proceso"
+        ]
+      }
+    ]
+  },
+  "copias": {
+    "reglas": [
+      {
+        "si": "obra.tipo_contrato",
+        "vale": [
+          "privada"
+        ],
+        "campo": "obra.monto_referencial",
+        "desde": "obra.monto_contrato",
+        "motivo": "obra privada: el monto referencial es el del contrato"
+      }
+    ]
+  },
+  "defaults_perfil": {}
+}

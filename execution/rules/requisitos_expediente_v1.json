@@ -1,0 +1,132 @@
+{
+  "version": "requisitos_expediente_v1",
+  "requisitos": [
+    {
+      "id": "ficha_ruc",
+      "etiqueta": "Ficha RUC",
+      "categoria": "Identidad",
+      "ambito": "participante",
+      "regla": "vigente",
+      "tipos": [
+        "ficha_ruc"
+      ],
+      "max_dias": 30,
+      "pedido": "Ficha RUC actualizada (emitida hace menos de {max_dias} días)"
+    },
+    {
+      "id": "vigencia_poder",
+      "etiqueta": "Vigencia de poder",
+      "categoria": "Legal",
+      "ambito": "empresa",
+      "regla": "vigente",
+      "tipos": [
+        "vigencia_poder"
+      ],
+      "max_dias": 30,
+      "pedido": "Vigencia de poder del representante legal (máximo {max_dias} días de emitida)",
+      "nota": "Hace falta para emitir, no para evaluar."
+    },
+    {
+      "id": "copia_literal",
+      "etiqueta": "Copia literal",
+      "categoria": "Legal",
+      "ambito": "empresa",
+      "regla": "vigente",
+      "tipos": [
+        "copia_literal"
+      ],
+      "max_dias": 30,
+      "pedido": "Copia literal de la partida de la empresa (máximo {max_dias} días de emitida)",
+      "nota": "Hace falta para emitir, no para evaluar."
+    },
+    {
+      "id": "dni_representante",
+      "etiqueta": "DNI del representante",
+      "categoria": "Legal",
+      "ambito": "representante",
+      "regla": "dni",
+      "tipos": [
+        "dni",
+        "consulta_reniec"
+      ],
+      "pedido": "Copia nítida del DNI de {persona}",
+      "nota": "La nitidez la revisa el especialista."
+    },
+    {
+      "id": "dni_socios",
+      "etiqueta": "DNI de socios",
+      "categoria": "Legal",
+      "ambito": "socios",
+      "regla": "dni",
+      "tipos": [
+        "dni",
+        "consulta_reniec"
+      ],
+      "umbral_pct": 10,
+      "incluye_umbral": false,
+      "pedido": "Copia nítida del DNI de {persona} (socio con {pct} %)",
+      "nota": "Regla del perfil: socios con más del 10 %."
+    },
+    {
+      "id": "eeff",
+      "etiqueta": "Estados financieros situacionales",
+      "categoria": "Finanzas",
+      "ambito": "participante",
+      "regla": "corte",
+      "tipos": [
+        "eeff"
+      ],
+      "max_dias": 92,
+      "pedido": "Estados financieros situacionales (balance, estado de resultados y notas) con corte de los últimos 3 meses, firmados por contador",
+      "nota": "La firma del contador la revisa el especialista."
+    },
+    {
+      "id": "renta_anual",
+      "etiqueta": "Renta anual",
+      "categoria": "Finanzas",
+      "ambito": "participante",
+      "regla": "ejercicios",
+      "tipos": [
+        "renta_anual"
+      ],
+      "ejercicios": 2,
+      "pedido": "Declaración jurada de renta anual (PDT) del ejercicio {ejercicio}"
+    },
+    {
+      "id": "sustento_experiencia",
+      "etiqueta": "Sustento de experiencia",
+      "categoria": "Experiencia",
+      "ambito": "participante",
+      "regla": "sustento",
+      "tipos": [
+        "contrato",
+        "orden_compra_servicio"
+      ],
+      "culminacion": [
+        "conformidad",
+        "acta_recepcion",
+        "liquidacion"
+      ],
+      "pedido_tipos": "Contratos (u órdenes de compra o servicio) de las obras de experiencia",
+      "pedido_culminacion": "Actas de recepción, conformidades o resoluciones de liquidación de las obras de experiencia",
+      "nota": "Aquí se cuentan documentos; qué obra queda sin sustento lo dice la pestaña Experiencias."
+    },
+    {
+      "id": "consorcio",
+      "etiqueta": "Promesa o contrato de consorcio",
+      "categoria": "Legal",
+      "ambito": "comun",
+      "regla": "presencia",
+      "tipos": [
+        "promesa_consorcio",
+        "contrato_consorcio"
+      ],
+      "pedido": "Promesa o contrato de consorcio legalizado"
+    }
+  ],
+  "dj_patrimonial": {
+    "umbral_pct": 25,
+    "incluye_umbral": false,
+    "por_aseguradora": {}
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "version": "sustento_experiencia_v1",
+  "soportes": {
+    "contrato": {
+      "acredita": [
+        "CONTRATO",
+        "ORDEN DE COMPRA",
+        "ORDEN DE SERVICIO"
+      ],
+      "no_acredita": [
+        "CONTRATO DE CONSORCIO",
+        "PROMESA"
+      ]
+    },
+    "culminacion": {
+      "acredita": [
+        "ACTA DE RECEPCION",
+        "CONFORMIDAD",
+        "CONSTANCIA DE PRESTACION",
+        "CONSTANCIA DE CUMPLIMIENTO",
+        "LIQUIDACION"
+      ],
+      "no_acredita": [],
+      "prioridad": [
+        "LIQUIDACION"
+      ]
+    },
+    "consorcio": {
+      "acredita": [
+        "CONTRATO DE CONSORCIO",
+        "PROMESA FORMAL DE CONSORCIO",
+        "PROMESA DE CONSORCIO"
+      ],
+      "no_acredita": []
+    }
+  },
+  "no_acredita": [
+    "RELACION DE",
+    "BACKLOG",
+    "ANEXO",
+    "DECLARACION JURADA",
+    "EXPERIENCIA DEL POSTOR",
+    "OBRAS EJECUTADAS"
+  ],
+  "fuentes_no_acreditan": [
+    "BACKLOG",
+    "RELACION DE"
+  ],
+  "extensiones_no_acreditan": [
+    ".xlsx",
+    ".xlsm",
+    ".xls",
+    ".csv"
+  ],
+  "roles_que_acreditan": [
+    "operador_tributario",
+    "ejecutora"
+  ],
+  "max_experiencias": 3,
+  "sin_sustento": "provisional",
+  "ventana_anios": 5,
+  "minimo_recientes": 3,
+  "similar_pct_minimo": 75,
+  "pedir": {
+    "contrato": "contrato firmado (u orden de compra o de servicio)",
+    "culminacion": "acta de recepción, conformidad, constancia de prestación o resolución de liquidación",
+    "consorcio": "contrato o promesa de consorcio legalizado",
+    "rol_consorcio": "documento que acredite a la empresa como operadora tributaria o ejecutora del consorcio; ser miembro o representante legal por sí solo no basta",
+    "mismo_contrato": "la conformidad de ese mismo contrato (la que hay es de otro)"
+  },
+  "conectores": [
+    "de",
+    "del",
+    "la",
+    "el",
+    "los",
+    "las",
+    "y",
+    "e",
+    "en",
+    "para",
+    "a",
+    "al",
+    "con",
+    "por"
+  ]
+}
